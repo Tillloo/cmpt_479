@@ -3,7 +3,7 @@ row_id,comment_id,pr_id,pr_url,agent,repo,outcome,body,diff_hunk,path,mistake_ty
  export const getManagers = (): Map<string, ManagerApi> => managers;
  export const allManagersList = [...managerList, ...customManagerList];
  
-+registerManagerOptions(new Map([...managers, ...customManagers]));",lib/modules/manager/index.ts,Incorrect Approach,High,
++registerManagerOptions(new Map([...managers, ...customManagers]));",lib/modules/manager/index.ts,Incorrect Approach,High,Registration system needs reconsideration
 2,3001639743,4089759599,https://github.com/getsentry/sentry-javascript/pull/19856,Claude_Code,getsentry/sentry-javascript,merged,I think this is fine though with gzip compression only makes a minimal difference. We can roll with it here because types don't depend on this array. We can always revert it with minimal size impact if we need it for type safety.,"@@ -2,39 +2,11 @@ import type { IntegrationFn, WrappedFunction } from '@sentry/core';
  import { defineIntegration, fill, getFunctionName, getOriginalFunction } from '@sentry/core';
  import { WINDOW, wrap } from '../helpers';
@@ -42,7 +42,7 @@ row_id,comment_id,pr_id,pr_url,agent,repo,outcome,body,diff_hunk,path,mistake_ty
 -  'XMLHttpRequestUpload',
 -];
 +// Using a comma-separated string and split for smaller bundle size vs an array literal
-+const DEFAULT_EVENT_TARGET =",packages/browser/src/integrations/browserapierrors.ts,Type / API Misuse,High,
++const DEFAULT_EVENT_TARGET =",packages/browser/src/integrations/browserapierrors.ts,Type / API Misuse,Medium,Could become a type issue
 3,2913453043,3985570130,https://github.com/NangoHQ/nango/pull/5514,Claude_Code,NangoHQ/nango,merged,"<img width=""1515"" height=""108"" alt=""Image"" src=""https://github.com/user-attachments/assets/7f655789-c590-4b7a-b9f5-adcbb401d86e"" />
 
 tested locally current implementation with a real api key","@@ -17043,6 +16878,31 @@ webex:
@@ -56,7 +56,7 @@ tested locally current implementation with a real api key","@@ -17043,6 +16878,3
 +    auth_mode: API_KEY
 +    proxy:
 +        base_url: https://api.webinarjam.com/webinarjam
-+        query:",packages/providers/providers.yaml,No mistake,,
++        query:",packages/providers/providers.yaml,No mistake,,Confirmed there is no mistake
 4,3001690415,4152479662,https://github.com/getsentry/sentry-javascript/pull/20019,Claude_Code,getsentry/sentry-javascript,not merged,m: can we extract the inline scripts in this workflow to a proper JS/TS files? This should make spotting bugs in there much easier than trying to parse JS in yml files 😅,"@@ -0,0 +1,327 @@
 +name: Validate PR
 +
@@ -87,14 +87,14 @@ tested locally current implementation with a real api key","@@ -17043,6 +16878,3
 +        with:
 +          github-token: ${{ steps.app-token.outputs.token }}
 +          script: |
-+            const pullRequest = context.payload.pull_request;",.github/workflows/validate-pr.yml,Incorrect Approach,,
++            const pullRequest = context.payload.pull_request;",.github/workflows/validate-pr.yml,No mistake,,Not a TS file
 5,2394653752,3460298588,https://github.com/ar-io/ar-io-node/pull/499,Claude_Code,ar-io/ar-io-node,merged,This looks questionable. Core rows won't have those fields since they're specific to bundles.,"@@ -1100,22 +1100,37 @@ export class StandaloneSqliteDatabaseWorker {
        });
      }
  
 +    // Calculate resolved offset values for reuse
 +    const rootParentOffset = dataRow?.root_parent_offset ?? coreRow?.root_parent_offset;
-+    const dataOffset = dataRow?.data_offset ?? coreRow?.data_offset;",src/database/standalone-sqlite.ts,Incorrect Approach,,
++    const dataOffset = dataRow?.data_offset ?? coreRow?.data_offset;",src/database/standalone-sqlite.ts,Naming mismatch,High,Variable name caused incorrect assumptions
 6,2928225739,4067467282,https://github.com/Khan/perseus/pull/3339,Claude_Code,Khan/perseus,merged,I don't know that we need mathquill listed here. This array lists packages we want to allow `pnpm` to run `install` scripts for. Did something break after upgrading pnpm that this fixed?,"@@ -140,12 +141,13 @@
      ""nyc"": {
          ""report-dir"": ""coverage/cypress/""
@@ -107,7 +107,7 @@ tested locally current implementation with a real api key","@@ -17043,6 +16878,3
              ""esbuild@0.24.0"",
 -            ""@swc/core@1.11.13""
 +            ""@swc/core@1.11.13"",
-+            ""mathquill""",package.json,Unnecessary Changes,,
++            ""mathquill""",package.json,,,Not a TS file
 7,2884173057,4018194098,https://github.com/Automattic/wp-calypso/pull/109031,Claude_Code,Automattic/wp-calypso,merged,That makes sense to me. I'll do that!,"@@ -1116,6 +1116,10 @@ export default function PurchaseSettings() {
  		...siteBySlugQuery( purchase.site_slug ?? '' ),
  		enabled: Boolean( purchase.site_slug ) && ! isTemporarySitePurchase( purchase ),
@@ -115,7 +115,7 @@ tested locally current implementation with a real api key","@@ -17043,6 +16878,3
 +	const { data: domain } = useQuery( {
 +		...domainQuery( purchase.meta ?? '' ),
 +		enabled: Boolean( purchase.meta ) && purchase.is_domain,
-+	} );",client/dashboard/me/billing-purchases/purchase-settings/index.tsx,Incorrect Approach,,
++	} );",client/dashboard/me/billing-purchases/purchase-settings/index.tsx,Incorrect Approach,,Query missing from route
 8,2974595399,4120230034,https://github.com/podman-desktop/podman-desktop/pull/16749,Claude_Code,podman-desktop/podman-desktop,merged,"AFAIK colors need to come from the palette color, not custom definition","@@ -372,8 +372,8 @@ export class ColorRegistry {
  
    protected initNotificationDot(): void {
@@ -123,7 +123,7 @@ tested locally current implementation with a real api key","@@ -17043,6 +16878,3
 -      dark: purple[500],
 -      light: purple[600],
 +      dark: '#907cee',
-+      light: '#8e51ff',",packages/main/src/plugin/color-registry.ts,Incorrect Approach,,
++      light: '#8e51ff',",packages/main/src/plugin/color-registry.ts,Incorrect Approach,,Colors should follow standards set
 9,2812282815,3941680206,https://github.com/openclaw/openclaw/pull/16303,Claude_Code,openclaw/openclaw,not merged,"Fixed in commit 29607276a. Added \`profileOverride: cronSession.sessionEntry.authProfileOverride\` and \`profileOverrideSource: cronSession.sessionEntry.authProfileOverrideSource\` when calling \`applyModelOverrideToSessionEntry\`. This preserves the auth profile override that \`resolveCronSession\` just set, preventing it from being deleted when the model override is applied.","@@ -227,6 +228,14 @@ export async function runCronIsolatedAgentTurn(params: {
      agentId,
      nowMs: now,
@@ -135,7 +135,7 @@ tested locally current implementation with a real api key","@@ -17043,6 +16878,3
 +      entry: cronSession.sessionEntry,
 +      selection: { provider, model },
 +    });
-+  }",src/cron/isolated-agent/run.ts,No mistake,,
++  }",src/cron/isolated-agent/run.ts,Functional / Logic Bug,,auth profile was getting deleted
 10,2778448795,3911209349,https://github.com/CherryHQ/cherry-studio/pull/12797,Claude_Code,CherryHQ/cherry-studio,merged,"**Duplicated git-check logic**: `install()` re-checks git availability here even though `handleInstall` in the frontend already calls `checkGitAvailable()` and blocks if git is missing. This means the same check runs twice on every install attempt.
 
 More importantly, this backend check returns `{ success: false, message }` — which the frontend treats as a generic install failure with an English error message. The frontend already has a localized `git_missing` alert with download links. So this backend check provides a worse UX if it's the one that triggers.
@@ -161,7 +161,7 @@ Consider either:
 +    const gitDir = path.dirname(gitPath)
 +    const pathKey = isWin ? (shellEnv.Path !== undefined ? 'Path' : 'PATH') : 'PATH'
 +    const currentPath = shellEnv[pathKey] || ''
-+    if (!currentPath.split(path.delimiter).includes(gitDir)) {",src/main/services/OpenClawService.ts,Unnecessary Changes,,
++    if (!currentPath.split(path.delimiter).includes(gitDir)) {",src/main/services/OpenClawService.ts,Unnecessary Changes,,Duplicates existing Git validation
 11,2467484767,3555723491,https://github.com/liam-hq/liam/pull/3895,Claude_Code,liam-hq/liam,merged,I think that's a good refactoring!👍,"@@ -1,28 +1,26 @@
 +const PGTAP_FUNCTIONS = [
 +  'lives_ok',
@@ -182,7 +182,7 @@ Consider either:
 -    lowerSql.includes('is(') ||
 -    lowerSql.includes('ok(')
 -  )
-+  return PGTAP_FUNCTIONS.some((fnName) => lowerSql.includes(`${fnName}(`))",frontend/internal-packages/agent/src/qa-agent/tools/validatePgTapTest.ts,No mistake,,
++  return PGTAP_FUNCTIONS.some((fnName) => lowerSql.includes(`${fnName}(`))",frontend/internal-packages/agent/src/qa-agent/tools/validatePgTapTest.ts,No mistake,,Approval comment
 12,2866009661,3987313927,https://github.com/vercel/workflow/pull/1185,Claude_Code,vercel/workflow,merged,"Went back to showing the token per TooTallNate's suggestion — this is a user-facing warning (not a server log), so the token is more meaningful than the correlationId. Fixed in 201fb65.","@@ -32,6 +34,44 @@ import { WORKFLOW_CONTEXT_SYMBOL } from './workflow/get-workflow-metadata.js';
  import { createCreateHook } from './workflow/hook.js';
  import { createSleep } from './workflow/sleep.js';
@@ -233,7 +233,7 @@ Consider either:
 +    expect((redactedCfg as { gateway?: { mode?: string } }).gateway?.mode).toBe(""default"");
 +    // SecretRef id is redacted in the config object.
 +    expect(result.raw).toBeNull();
-+    expect(result.config).toBeDefined();",src/config/redact-snapshot.test.ts,Missing Test / Error Handling,,
++    expect(result.config).toBeDefined();",src/config/redact-snapshot.test.ts,Missing Test / Error Handling,,missing test assertions
 14,2839703059,3921311412,https://github.com/openclaw/openclaw/pull/13386,Claude_Code,openclaw/openclaw,not merged,"Fixed — the config example comment now includes `""grok""` (see line 49: `// or ""perplexity"", ""grok"", ""nimble""`).","@@ -43,7 +46,7 @@ Set the provider in config:
    tools: {
      web: {
@@ -241,7 +241,7 @@ Consider either:
 -        provider: ""brave"", // or ""perplexity""
 +        provider: ""brave"", // or ""perplexity"", ""nimble""
        },
-     },",docs/tools/web.md,Functional / Logic Bug,,
+     },",docs/tools/web.md,,,Not a TS file
 15,2909735268,4049625012,https://github.com/DataRecce/recce/pull/1196,Claude_Code,DataRecce/recce,merged,"Good catch. Fixed in e4c0538e. Added a `cllCachePatchRef` guard — after `setQueryData` patches the cache, it sets `pending: true` with the CLL data. When the `useLayoutEffect` re-fires (because `lineageGraph` recomputed from the patched `queryServerInfo.data`), it detects the guard, reuses the stored CLL result for `toReactFlow`, and skips both the redundant API call and the re-patch. The guard is also set by `refreshLayout`'s cache patch to prevent the same re-entry path. Added 2 tests covering the guard lifecycle.","@@ -426,7 +408,23 @@ export function PrivateLineageView(
          };
          try {
@@ -252,8 +252,8 @@ Consider either:
 +          if (cllApiInput.change_analysis && cllResult) {
 +            queryClient.setQueryData(
 +              cacheKeys.lineage(),
-+              (old: ServerInfoResult | undefined) => {",js/packages/ui/src/components/lineage/LineageViewOss.tsx,Functional / Logic Bug,,
-16,2327567162,3390228557,https://github.com/CherryHQ/cherry-studio/pull/9992,Claude_Code,CherryHQ/cherry-studio,not merged,Please delete this unnecessary file.,,PR_TEMPLATE.md,Unnecessary Changes,,
++              (old: ServerInfoResult | undefined) => {",js/packages/ui/src/components/lineage/LineageViewOss.tsx,Functional / Logic Bug,,Redundant CLL requests
+16,2327567162,3390228557,https://github.com/CherryHQ/cherry-studio/pull/9992,Claude_Code,CherryHQ/cherry-studio,not merged,Please delete this unnecessary file.,,PR_TEMPLATE.md,Unnecessary Changes,,uneeeded file
 17,2243609070,3271658970,https://github.com/getsentry/vitest-evals/pull/23,Claude_Code,getsentry/vitest-evals,merged,"not sure what is reformatting this into terrible js, but problem for future me","@@ -154,28 +167,30 @@ import { Factuality, ClosedQA } from ""autoevals"";
  scorers: [
    Factuality, // LLM-based factuality checking
@@ -287,7 +287,7 @@ Consider either:
 +import { openai } from ""@ai-sdk/openai"";
 +import { z } from ""zod"";
 +
-+const Factuality =",README.md,No mistake,,
++const Factuality =",README.md,,,Not a TS file
 18,2787349847,3860758749,https://github.com/apify/apify-cli/pull/1010,Claude_Code,apify/apify-cli,merged,"Exactly. However, since `--entrypoint` hasn't been implemented yet (unless I'm mistaken), I didn't mention it there. Once it's available, it would be great to update this - I'll add a comment to https://github.com/apify/apify-cli/issues/766.","@@ -210,30 +243,241 @@ async function checkNodeProject(cwd: string) {
  	return null;
  }
@@ -491,13 +491,13 @@ Consider either:
 +		throw new Error(
 +			`Multiple Python packages found:\n${packageList}\n\n` +
 +				'Apify CLI cannot determine which package to run.\n' +
-+				'Please ensure only one top-level package exists in your project.',",src/lib/hooks/useCwdProject.ts,No mistake,,
++				'Please ensure only one top-level package exists in your project.',",src/lib/hooks/useCwdProject.ts,Documentation Error,,Error message is incorrect
 19,2919760493,4056611512,https://github.com/fedify-dev/fedify/pull/614,Claude_Code,fedify-dev/fedify,merged,"Wait, should we set default as 3? or no default at all","@@ -56,16 +56,26 @@ async function pack(os: OS, arch: Arch): Promise<void> {
  const osFilter = Deno.env.get(""OS"")?.toLowerCase();
  const archFilter = Deno.env.get(""ARCH"")?.toLowerCase();
  
 -const promises: Promise<void>[] = [];
-+const maxConcurrency = 3;",packages/cli/scripts/pack.ts,Incorrect Approach,,
++const maxConcurrency = 3;",packages/cli/scripts/pack.ts,Incorrect Approach,,Concurrency limit issue
 20,2973712806,4118245994,https://github.com/DataRecce/recce/pull/1231,Claude_Code,DataRecce/recce,merged,"Fixed in dac1484c — added 3 CheckCard unit tests: renders ""Outdated"" chip when `isOutdated=true`, absent when `false`, absent when `undefined`.","@@ -279,20 +306,26 @@ function CheckCardComponent({
          {check.name}
        </Typography>
@@ -535,7 +535,7 @@ Consider either:
 +            }}
 +          />
 +        </Tooltip>
-+      )}",js/packages/ui/src/components/check/CheckCard.tsx,Unnecessary Changes,,
++      )}",js/packages/ui/src/components/check/CheckCard.tsx,Missing Test / Error Handling,,Missing rendering tests
 21,2976875900,4102893632,https://github.com/Khan/perseus/pull/3385,Claude_Code,Khan/perseus,merged,"Let's keep this string for now, as I think it is still helpful to identify that the button will skip to a specific problem.","@@ -60,12 +59,14 @@ class Indicators extends React.Component<IndicatorsProps> {
                  )}
              >
@@ -549,7 +549,7 @@ Consider either:
                              role=""button""
 -                            aria-label={this.context.strings.skipToTitle({
 -                                title,
--                            })}",packages/perseus/src/widgets/graded-group-set/graded-group-set.tsx,No mistake,,
+-                            })}",packages/perseus/src/widgets/graded-group-set/graded-group-set.tsx,No mistake,,generic comment/ no issue
 22,2381669111,3456629382,https://github.com/liam-hq/liam/pull/3610,Claude_Code,liam-hq/liam,merged,"RLS is enabled for this project, so membership in organization_members is always checked. Therefore, individual query validation is unnecessary.","@@ -0,0 +1,175 @@
 +import { awaitAllCallbacks } from '@langchain/core/callbacks/promises'
 +import {
@@ -727,7 +727,7 @@ Consider either:
 -        'action_type_id: Invalid input: expected "".osquery"", command: Invalid input: expected ""isolate"", config.field: Invalid input: expected string, received undefined, command: Invalid input: expected ""runscript""'
 +        'command: Invalid input: expected ""isolate"", config.field: Invalid input: expected string, received undefined, command: Invalid input: expected ""runscript""'",x-pack/solutions/security/plugins/security_solution/server/lib/detection_engine/rule_management/api/rules/create_rule/route.test.ts,Missing Test / Error Handling,High,
 33,2952630923,4023851508,https://github.com/vercel/vercel/pull/15377,Claude_Code,vercel/vercel,open,"Done, removed it. CI still passes without it.","@@ -0,0 +1,2 @@
-+---",.changeset/blob-remove-store-subcommand.md,,,
++---",.changeset/blob-remove-store-subcommand.md,,,Not a TS file
 34,2272332438,3306340946,https://github.com/Comfy-Org/ComfyUI_frontend/pull/4861,Claude_Code,Comfy-Org/ComfyUI_frontend,merged,"Fixed this by your suggestion but got another:
 
 [warn] [unplugin-vue-components] component ""CameraControls""(/home/runner/work/ComfyUI_frontend/ComfyUI_frontend/ComfyUI_frontend/src/components/load3d/controls/viewer/CameraControls.vue) has naming conflicts with other components, ignored.
