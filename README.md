@@ -2,6 +2,8 @@
 
 Code and data for our CMPT 479 paper (in `Paper/`). We hand-label 300 human review comments on TypeScript PRs written by five AI agents (Claude Code, Copilot, Cursor, Devin, Codex) from the [AIDev dataset](https://huggingface.co/datasets/hao-li/AIDev).
 
+**AIDev** is a public dataset of 932,791 pull requests opened by AI coding agents across 116,211 GitHub repositories. It has tables for PRs, repositories, reviews and review comments. We use the subsets limited to repositories with more than 100 stars.
+
 - **RQ1:** What mistakes do human reviewers point out most often?
 - **RQ2:** Do different AI tools make different kinds of mistakes?
 - **RQ3:** Is the mistake type related to the size of the PR?
@@ -17,6 +19,17 @@ Code and data for our CMPT 479 paper (in `Paper/`). We hand-label 300 human revi
 | `scripts/fig2.py` | RQ2: chi-square test and mistake group by agent -> `figures/fig2.pdf` |
 | `scripts/fig3.py` | RQ3: Kruskal–Wallis test and PR size by mistake group -> `figures/fig3.pdf` |
 | `scripts/inspect_dataset.py`, `notebooks/` | Quick summary of the AIDev tables |
+
+## Mistake types
+
+Each comment's `mistake_type` is one of the labels below, grouped as in Table I of the paper.
+
+| Group | Mistake type (`mistake_type` value) |
+|---|---|
+| Broken code | Functional / Logic Bug, Type / API Misuse, Incomplete Implementation |
+| Wrong choices | Incorrect Approach, Unnecessary Changes, Documentation Error |
+| Gaps & other | Missing Test / Error Handling, Race condition, Naming mismatch |
+| — | No mistake |
 
 ## Setup
 
@@ -40,7 +53,6 @@ Run from the repository root. The figure scripts read the labelled pull requests
 The labelled data is included, so the steps below are optional. Labelling was done by hand, so rerunning them does not recreate `labelled_pull_requests.csv`.
 
 ```bash
-.venv/bin/python scripts/filter.py      # needs internet; downloads AIDev from Hugging Face
+.venv/bin/python scripts/filter.py      # needs internet to download AIDev from Hugging Face
 .venv/bin/python scripts/sampling.py    # fixed seed (200)
-.venv/bin/python scripts/add_pr_size.py # about 8 minutes; 12 PRs no longer exist on GitHub and are left blank
 ```
