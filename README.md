@@ -56,3 +56,8 @@ The labelled data is included, so the steps below are optional. Labelling was do
 .venv/bin/python scripts/filter.py      # needs internet to download AIDev from Hugging Face
 .venv/bin/python scripts/sampling.py    # fixed seed (200)
 ```
+
+## AI disclosure
+
+GitHub Copilot was used to help fix and correct mistakes in the scripts, particularly when merging and joining data frames and to help style the figures. Claude was used to help fix formatting issues in the Overleaf (LaTeX) file.
+
