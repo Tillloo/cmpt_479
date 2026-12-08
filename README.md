@@ -1,6 +1,6 @@
 # An Empirical Study of AI-Generated Pull Requests in TypeScript
 
-Code and data for our CMPT 479 paper (in `Paper/`). We hand-label 300 human review comments on TypeScript PRs written by five AI agents (Claude Code, Copilot, Cursor, Devin, Codex) from the [AIDev dataset](https://huggingface.co/datasets/hao-li/AIDev).
+Code and data for our CMPT 479 paper (in `Paper/CMPT_479__An_empirical_study_of_AI_generated_pull_requests_in_Typescript (6).pdf`). We hand-label 300 human review comments on TypeScript PRs written by five AI agents (Claude Code, Copilot, Cursor, Devin, Codex) from the [AIDev dataset](https://huggingface.co/datasets/hao-li/AIDev).
 
 **AIDev** is a public dataset of 932,791 pull requests opened by AI coding agents across 116,211 GitHub repositories. It has tables for PRs, repositories, reviews and review comments. We use the subsets limited to repositories with more than 100 stars.
 
